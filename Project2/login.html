@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f7fa;
+            color: #333;
+        }
+
+        header {
+            background-color: #450084;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid #cbb677;
+        }
+
+        main {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        h2 {
+            color: #450084;
+            border-bottom: 2px solid #cbb677;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #450084;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #6b2fa0;
+        }
+
+        #message {
+            color: #c74b4b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Task Manager</h1>
+        <p>Manage your assignments and stay on track.</p>
+    </header>
+
+    <main>
+        <h2>Log In</h2>
+
+        <form id="loginForm">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+
+            <button type="submit">Log In</button>
+
+        </form>
+
+        <p id="message"></p>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBj9bT8xihk6DysFUNL1JfshJy4OoX2dN4",
+            authDomain: "student-task-manager-40d44.firebaseapp.com",
+            projectId: "student-task-manager-40d44",
+            storageBucket: "student-task-manager-40d44.firebasestorage.app",
+            messagingSenderId: "903805306473",
+            appId: "1:903805306473:web:cc0106b44b6322ac6604f8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const form = document.getElementById("loginForm");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            try {
+                await signInWithEmailAndPassword(
+                    auth,
+                    email.value.trim(),
+                    password.value
+                );
+
+                window.location.href = "index.html";
+
+            } catch (error) {
+                message.textContent = "Login failed. Check your email and password.";
+                console.log(error.message);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
